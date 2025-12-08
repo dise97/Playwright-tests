@@ -10,13 +10,13 @@ export class MainPage extends BasePage {
     //Locators specific to MainPage
     mainPageImage = this.page.getByRole('img', { name: 'Practice Test Automation' });
     homeButton = this.page.getByRole('link', { name: 'Home' });
-    practiceButton = this.page.getByRole('link', { name: 'Practice' });
+    practiceButton = this.page.getByRole('link', { name: 'Practice', exact: true});
     coursesButton = this.page.getByRole('link', { name: 'Courses' });
     blogButton = this.page.getByRole('link', { name: 'Blog' });
     contactButton = this.page.getByRole('link', { name: 'Contact' });
     loginMessage = this.page.getByRole('heading', {name: 'Logged In Successfully'});
     welcomeMessage = this.page.getByText('Congratulations student. You successfully logged in!');
-    logoutButton = this.page.getByRole('link', { name: 'Logout' });
+    logoutButton = this.page.getByRole('link', { name: 'Log out' });
 
     async goto() {
         await this.page.goto('/logged-in-successfully/');
