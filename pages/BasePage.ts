@@ -19,4 +19,8 @@ export class BasePage {
     async waitForURLContains(value: string) {
         await expect(this.page).toHaveURL(new RegExp(value));
     }
+
+    async waitForDetached(locator: Locator) {
+        await locator.waitFor({ state: 'detached' });
+    }
 }

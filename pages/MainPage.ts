@@ -21,4 +21,32 @@ export class MainPage extends BasePage {
     async goto() {
         await this.page.goto('/logged-in-successfully/');
     }
+
+    async logout() {
+        await this.click(this.logoutButton);
+    }
+
+    async areMainPageElementsVisible() {
+        await this.waitForVisible(this.mainPageImage);
+        await this.waitForVisible(this.homeButton);
+        await this.waitForVisible(this.practiceButton);
+        await this.waitForVisible(this.coursesButton);
+        await this.waitForVisible(this.blogButton);
+        await this.waitForVisible(this.contactButton);
+        await this.waitForVisible(this.loginMessage);
+        await this.waitForVisible(this.welcomeMessage);
+        await this.waitForVisible(this.logoutButton);
+    }
+
+    async areMainPageElementsNotVisible() {
+        await this.waitForDetached(this.mainPageImage);
+        await this.waitForDetached(this.homeButton);
+        await this.waitForDetached(this.practiceButton);
+        await this.waitForDetached(this.coursesButton);
+        await this.waitForDetached(this.blogButton);
+        await this.waitForDetached(this.contactButton);
+        await this.waitForDetached(this.loginMessage);
+        await this.waitForDetached(this.welcomeMessage);
+        await this.waitForDetached(this.logoutButton);
+    }
 }
