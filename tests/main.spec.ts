@@ -1,28 +1,17 @@
-import {test, expect} from '@playwright/test';
+//here I will import ./fixtures rather than @playwright/test
+import { test, expect } from './fixtures';
 import { LoginPage } from '../pages/LoginPage';
 import { MainPage } from '../pages/MainPage';
 
 test.describe('Main page tests', () => {
     
-    let loginPage: LoginPage;
-
-    test.beforeEach(async ({ page }) => {
-        loginPage = new LoginPage(page)
-
-        await loginPage.goto();
-        await loginPage.login('student', 'Password123');
-
-        await expect(page).toHaveURL(/.*logged-in-successfully.*/);
-        await expect(page).toHaveTitle(/.*Logged In Successfully.*/);
-    })
-    
-    test('Verify Main Page elements are visible after login', async ({ page }) => {
-        const mainPage = new MainPage(page);
+    test('Verify Main Page elements are visible after login', async ({ loggedInPage }) => {
+        const mainPage = new MainPage(loggedInPage);
         await mainPage.areMainPageElementsVisible();
     });
 
-    test('Verify logout functionality redirects to login page', async ({ page }) => {
-        const mainPage = new MainPage(page);
+    test('Verify logout functionality redirects to login page', async ({ loggedInPage }) => {
+        const mainPage = new MainPage(loggedInPage);
         
         // Verify elements are visible before logout
         await mainPage.areMainPageElementsVisible();
@@ -31,11 +20,11 @@ test.describe('Main page tests', () => {
         await mainPage.logout();
         
         // Verify redirection to login page after logout
-        await expect(page).toHaveURL(/.*login.*/);
+        await expect(loggedInPage).toHaveURL(/.*practice-test-login.*/);
     });
 
-    test('Verify navigation links are clickable and functional', async ({ page }) => {
-        const mainPage = new MainPage(page);
+    test('Verify navigation links are clickable and functional', async ({ loggedInPage }) => {
+        const mainPage = new MainPage(loggedInPage);
         
         // Test Home button
         await mainPage.click(mainPage.homeButton);
@@ -67,8 +56,8 @@ test.describe('Main page tests', () => {
         await mainPage.waitForURLContains('contact');
     });
 
-    test('Verify welcome message contains correct username', async ({ page }) => {
-        const mainPage = new MainPage(page);
+    test('Verify welcome message contains correct username', async ({ loggedInPage }) => {
+        const mainPage = new MainPage(loggedInPage);
         
         // Verify the welcome message is visible
         await mainPage.waitForVisible(mainPage.welcomeMessage);
