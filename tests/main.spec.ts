@@ -1,6 +1,6 @@
 //here I will import ./fixtures rather than @playwright/test
 import { test, expect } from './fixtures';
-import { LoginPage } from '../pages/LoginPage';
+//import { LoginPage } from '../pages/LoginPage';
 import { MainPage } from '../pages/MainPage';
 
 test.describe('Main page tests', () => {
@@ -10,7 +10,7 @@ test.describe('Main page tests', () => {
         await mainPage.areMainPageElementsVisible();
     });
 
-    test('Verify logout functionality redirects to login page', async ({ loggedInPage }) => {
+    test('Verify logout functionality redirects to login page', async ({ loggedInPage, freshPage }) => {
         const mainPage = new MainPage(loggedInPage);
         
         // Verify elements are visible before logout
@@ -21,6 +21,13 @@ test.describe('Main page tests', () => {
         
         // Verify redirection to login page after logout
         await expect(loggedInPage).toHaveURL(/.*practice-test-login.*/);
+        
+
+/*************** This test would be good if page is real and really cares about the security ***************/
+        //await freshPage.goto('/logged-in-successfully/');
+
+        //await expect(freshPage).toHaveURL(/.*practice-test-login.*/);
+/***************                                                       ***************/
     });
 
     test('Verify navigation links are clickable and functional', async ({ loggedInPage }) => {

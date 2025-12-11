@@ -3,6 +3,7 @@ import { LoginPage } from '../pages/LoginPage';
 
 type Fixtures = {
   loggedInPage: Page;
+  freshPage: Page;
 };
 
 export const test = base.extend<Fixtures>({
@@ -19,6 +20,20 @@ export const test = base.extend<Fixtures>({
     await use(page);
 
     // Ovdje bi išao eventualni teardown za ovaj fixture (ako treba)
+  },
+
+  freshPage: async ({ browser }, use) => {
+    // 1. Napravi potpuno novi kontekst (čist, bez cache-a)
+    const context = await browser.newContext();
+
+    // 2. Otvori novi svježi tab
+    const page = await context.newPage();
+
+    // 3. Vrati ga testu
+    await use(page);
+
+    // 4. Očisti sve nakon testa
+    await context.close();
   },
 });
 
