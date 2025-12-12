@@ -25,19 +25,7 @@ export class MainPage extends BasePage {
     async logout() {
         await this.click(this.logoutButton);
     }
-
-    async areMainPageElementsVisible() {
-        await this.waitForVisible(this.mainPageImage);
-        await this.waitForVisible(this.homeButton);
-        await this.waitForVisible(this.practiceButton);
-        await this.waitForVisible(this.coursesButton);
-        await this.waitForVisible(this.blogButton);
-        await this.waitForVisible(this.contactButton);
-        await this.waitForVisible(this.loginMessage);
-        await this.waitForVisible(this.welcomeMessage);
-        await this.waitForVisible(this.logoutButton);
-    }
-
+    
     async areMainPageElementsNotVisible() {
         await this.waitForDetached(this.mainPageImage);
         await this.waitForDetached(this.homeButton);

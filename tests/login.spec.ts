@@ -1,5 +1,7 @@
 import {test, expect} from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
+import { assertLoginSucceeded, assertLoginFailedWithMessage } from '../utils/assertions';
+
 
 type LoginScenario = {
   name: string;
@@ -47,11 +49,9 @@ test.describe('Login Tests', () => {
       await loginPage.login(scenario.username, scenario.password);
 
       if (scenario.shouldSucceed) {
-        await expect(page).toHaveURL(/.*logged-in-successfully.*/);
-        await expect(page).toHaveTitle(/.*Logged In Successfully.*/);
+        await assertLoginSucceeded(page);
       } else {
-        await expect(page.locator('div#error')).toHaveText(
-          scenario.expectedError!
+        await assertLoginFailedWithMessage(page, scenario.expectedError!
         );
       }
     });
