@@ -57,11 +57,4 @@ test.describe('Login Tests', () => {
     });
 
   }
-
-    test.afterEach(async ({ page }, testInfo) => {
-        if (testInfo.status === 'failed') {
-            await page.screenshot({ path: `screenshots/${testInfo.title}.png`})
-        }
-    });
-
 });

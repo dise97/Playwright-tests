@@ -14,7 +14,7 @@ export class LoginPage extends BasePage {
     errorMessage = this.page.locator('#error');
 
     async goto() {
-        await this.page.goto('/practice-test-login/');
+        await this.page.goto('/practice-test-login/', { waitUntil: 'domcontentloaded' });
   }
 
     //Before BasePage.ts refactoring//
